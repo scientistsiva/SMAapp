@@ -707,7 +707,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         {filteredCustomers.length > 0 ? (
           <div className="space-y-3">
-            {filteredCustomers.map((customer) => {
+            {filteredCustomers.map((customer, index) => {
                // Calculate display items
                const todayStatus = getTodayCallStatus(customer);
                const isPriority = filter === 'FOLLOW_UP' || (customer.balance > 10000 && !todayStatus);
@@ -721,8 +721,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-600 shrink-0">
-                      {customer.name.charAt(0)}
+                    <div className="w-10 h-10 rounded-full bg-brand-50 text-brand-700 border border-brand-100 flex items-center justify-center font-bold text-sm shrink-0">
+                      {customer.sNo || index + 1}
                     </div>
                     <div>
                       <h3 className="font-bold text-gray-900 leading-tight">

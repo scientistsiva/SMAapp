@@ -943,8 +943,8 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
             {formData.imageUrl ? (
               <img src={formData.imageUrl} alt={formData.name} className="w-full h-full object-cover rounded-full border-4 border-gray-100 shadow-lg" />
             ) : (
-              <div className="w-full h-full rounded-full bg-brand-100 flex items-center justify-center text-brand-500 border-4 border-white shadow-lg">
-                <User size={48} />
+              <div className="w-full h-full rounded-full bg-brand-100 flex items-center justify-center text-brand-600 border-4 border-white shadow-lg text-3xl font-extrabold">
+                {formData.sNo ? `#${formData.sNo}` : <User size={48} />}
               </div>
             )}
             
@@ -1117,42 +1117,54 @@ export const CustomerDetail: React.FC<CustomerDetailProps> = ({
                </div>
             )}
 
-            {/* Address Field (Moved here from below) */}
-            <div className="pt-2 border-t border-slate-200">
-               <div className="flex items-start gap-2">
-                 <MapPin className="text-gray-400 mt-1 shrink-0" size={16} />
-                 <div className="flex-1">
-                   <label className="text-xs font-bold text-gray-500 block mb-1">{t.address}</label>
-                   {isEditing ? (
-                      <textarea name="address" value={formData.address} onChange={handleChange} className="w-full border p-2 rounded focus:outline-none bg-white" rows={2} />
-                   ) : (
-                     <p className="text-gray-800 text-sm leading-snug">{formData.address}</p>
-                   )}
-                   {isEditing && (
-                     <button 
-                       onClick={handleGetLocation} 
-                       className="mt-2 text-xs bg-brand-100 text-brand-700 px-3 py-1 rounded-full flex items-center gap-1"
-                     >
-                       <MapPin size={12} /> {t.setLocation}
-                     </button>
-                   )}
-                 </div>
-               </div>
+            {/* Address Field */}
+            <div className="flex justify-between items-start pt-2 border-t border-slate-200">
+              <span className="text-gray-600 flex items-center gap-1.5 shrink-0">
+                <MapPin className="text-gray-400" size={16} />
+                <span>{t.address}</span>
+              </span>
+              {isEditing ? (
+                <div className="flex flex-col items-end gap-1.5 text-right flex-1 ml-4">
+                  <textarea 
+                    name="address" 
+                    value={formData.address} 
+                    onChange={handleChange} 
+                    className="w-full bg-white border rounded p-1.5 text-right text-sm focus:outline-none" 
+                    rows={2} 
+                  />
+                  <button 
+                    onClick={handleGetLocation} 
+                    className="text-xs bg-brand-100 text-brand-700 px-3 py-1 rounded-full flex items-center gap-1 font-medium hover:bg-brand-200"
+                  >
+                    <MapPin size={12} /> {t.setLocation}
+                  </button>
+                </div>
+              ) : (
+                <span className="font-semibold text-gray-900 text-right max-w-[65%] leading-snug break-words">
+                  {formData.address || '-'}
+                </span>
+              )}
             </div>
 
-            {/* Date Field (Requested below address) */}
-            <div className="pt-2 border-t border-slate-200">
-               <div className="flex items-start gap-2">
-                 <Calendar className="text-gray-400 mt-0.5 shrink-0" size={16} />
-                 <div className="flex-1">
-                   <label className="text-xs font-bold text-gray-500 block mb-1">{t.date}</label>
-                   {isEditing ? (
-                      <input name="date" value={formData.date} onChange={handleChange} className="w-full border p-1 rounded focus:outline-none bg-white text-sm" placeholder="DD-MM-YYYY" />
-                   ) : (
-                     <p className="text-gray-800 text-sm font-medium">{formatDate(formData.date)}</p>
-                   )}
-                 </div>
-               </div>
+            {/* Date Field */}
+            <div className="flex justify-between items-center pt-2 border-t border-slate-200">
+              <span className="text-gray-600 flex items-center gap-1.5 shrink-0">
+                <Calendar className="text-gray-400" size={16} />
+                <span>{t.date}</span>
+              </span>
+              {isEditing ? (
+                <input 
+                  name="date" 
+                  value={formData.date} 
+                  onChange={handleChange} 
+                  className="text-right bg-white border rounded p-1 text-sm font-semibold text-gray-900 w-32 focus:outline-none" 
+                  placeholder="DD-MM-YYYY" 
+                />
+              ) : (
+                <span className="font-semibold text-gray-900 text-right">
+                  {formatDate(formData.date) || '-'}
+                </span>
+              )}
             </div>
           </div>
         </div>
